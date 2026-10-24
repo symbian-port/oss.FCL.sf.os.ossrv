@@ -14,7 +14,7 @@
 // ecomserver.exe Plug-in server framework
 // When macro defined trace messages are compiled in and sent to RDebug
 // This line must always be commented before submitting to the MCL. See EComDebug.h
-// MACRO ECOM_TRACE
+MACRO ECOM_TRACE
 // EPOCHEAPSIZE
 // Investigations were carried out for defect INC115057. It was found (using RDir rather
 // than CDir) that after a scan of around 1150 plug-ins the committed heap size increased 

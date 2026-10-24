@@ -98,7 +98,9 @@ TLibraryFunction CUnloadPolicy::LoadDllAndReturnProxyL()
 		{
 		// Load up the specified library and its default method
 		// Dynamically load DLL	
-		User::LeaveIfError(iLibrary.Load(libraryPath, TUidType(KDynamicLibraryUid,iDllEntry->GetSecondUid(),iDllEntry->GetThirdUid())));
+		TInt loadErr = iLibrary.Load(libraryPath, TUidType(KDynamicLibraryUid,iDllEntry->GetSecondUid(),iDllEntry->GetThirdUid()));
+		RDebug::Printf("CUnloadPolicy::LoadDll: %S -> ret=%d", &libraryPath, loadErr);
+		User::LeaveIfError(loadErr);
 		// Add to the reference count now to keep the
 		// library loaded for the instantiation call.
 		// IF the client fails before instantiating an implementation

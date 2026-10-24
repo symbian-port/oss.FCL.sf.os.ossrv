@@ -14,7 +14,7 @@
 // ecom.dll Plug-in server framework client dll
 // When macro defined trace messages are compiled in and sent to RDebug
 // This line must always be commented before submitting to the MCL. See EComDebug.h
-// MACRO ECOM_TRACE
+MACRO ECOM_TRACE
 // 
 //
 

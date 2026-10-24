@@ -1620,6 +1620,7 @@ TInt CRegistryData::GetImplementationDllInfoForClientL(
 		while(!securityPassed) // go out of this loop either Security check is passed or no DLL found.
 			{
 			res = FindImplementation(aImplUid, aInterfaceUid, implData);
+			RDebug::Printf("CRegistryData::GetImplementationDllInfoForClientL: FindImplementation impl=0x%08x -> res=%d", aImplUid.iUid, res);
 			if (KErrNone != res)
 				{
 				return res;
@@ -1627,6 +1628,7 @@ TInt CRegistryData::GetImplementationDllInfoForClientL(
 			CDllData* dll = implData->iParent->iParent;
 			// security check is deferred to here.
 			securityPassed = dll->ProcessSecurityCheckL();
+			RDebug::Printf("CRegistryData::GetImplementationDllInfoForClientL: securityPassed=%d for dll=%S", securityPassed, &dll->iDllEntry->GetName());
 			if(securityPassed)
 				{
 				if (!aClientRequest.CheckCapability(dll->iCapSet, *(implData->iImplInfo)))

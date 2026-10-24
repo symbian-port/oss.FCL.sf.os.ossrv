@@ -2148,7 +2148,9 @@ TAny* REComSession::ResolveAndCreateImplL(TInt aServiceId,
 	TPckg<TEntry> dllPkg(dllInfo);
 
 // And call the server
-	User::LeaveIfError(SendReceive(aServiceId, TIpcArgs(&uids,&matchStrExtInfBuf,matchType,&dllPkg)));
+	TInt srvErr = SendReceive(aServiceId, TIpcArgs(&uids,&matchStrExtInfBuf,matchType,&dllPkg));
+	RDebug::Printf("REComSession::ResolveAndCreateImplL: SendReceive svc=%d if=0x%08x -> ret=%d dll=%S", aServiceId, aInterfaceUid.iUid, srvErr, &dllInfo.iName);
+	User::LeaveIfError(srvErr);
 	CleanupStack::PopAndDestroy(&matchStrExtInfBuf);
 // delegate to LoadManager to instantiate the object
 	CGlobalData* globalData = CGlobalData::Instance();
